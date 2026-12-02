@@ -1,6 +1,6 @@
-# Neon Breakout
+# Merry Breakout
 
-A fully client-side retro arcade game inspired by classic brick-breakers. It uses HTML5 Canvas, CSS, and vanilla JavaScript with no dependencies or build step.
+A fully client-side Christmas-themed retro arcade game inspired by classic brick-breakers. Unwrap glowing present bricks with a candy-cane paddle in a snowy North Pole arcade. It uses HTML5 Canvas, CSS, and vanilla JavaScript with no dependencies or build step.
 
 ## Play locally
 

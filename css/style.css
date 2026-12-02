@@ -1,12 +1,12 @@
 :root {
   --ink: #f4fbff;
-  --muted: #8d99bd;
-  --panel: rgba(12, 14, 37, 0.88);
-  --cyan: #54f7e5;
-  --pink: #ff4f9a;
-  --purple: #a568ff;
-  --line: rgba(122, 136, 190, 0.24);
-  --status-bar-color: #070818;
+  --muted: #a8b8b0;
+  --panel: rgba(7, 27, 21, 0.9);
+  --cyan: #63e6a8;
+  --pink: #ff435d;
+  --purple: #f5c451;
+  --line: rgba(160, 211, 183, 0.24);
+  --status-bar-color: #06140f;
   color-scheme: dark;
 }
 
@@ -16,7 +16,7 @@
 
 html {
   min-width: 320px;
-  background: #070818;
+  background: #06140f;
 }
 
 body {
@@ -24,9 +24,10 @@ body {
   margin: 0;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at 50% -10%, rgba(86, 47, 159, 0.36), transparent 44rem),
-    linear-gradient(rgba(7, 8, 24, 0.96), rgba(4, 5, 17, 0.99)),
-    repeating-linear-gradient(90deg, transparent 0 39px, rgba(102, 120, 183, 0.035) 40px);
+    radial-gradient(circle at 50% -10%, rgba(199, 39, 57, 0.26), transparent 36rem),
+    radial-gradient(circle at 12% 35%, rgba(24, 117, 75, 0.2), transparent 30rem),
+    linear-gradient(rgba(6, 20, 15, 0.97), rgba(3, 10, 8, 0.99)),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgba(161, 213, 184, 0.035) 40px);
   color: var(--ink);
   font-family: "Courier New", Courier, monospace;
 }
@@ -90,7 +91,7 @@ h1 {
 h1 span,
 .overlay-card h2 span {
   color: var(--pink);
-  text-shadow: 0 0 20px rgba(255, 79, 154, 0.62);
+  text-shadow: 0 0 20px rgba(255, 67, 93, 0.68);
 }
 
 .system-status {
@@ -121,7 +122,7 @@ h1 span,
   border-bottom: 0;
   border-radius: 12px 12px 0 0;
   background: var(--panel);
-  box-shadow: 0 -12px 40px rgba(43, 22, 99, 0.15);
+  box-shadow: 0 -12px 40px rgba(117, 17, 30, 0.14);
 }
 
 .stat {
@@ -133,7 +134,7 @@ h1 span,
   color: #fff;
   font-size: clamp(0.95rem, 2.2vw, 1.35rem);
   letter-spacing: 0.12em;
-  text-shadow: 0 0 12px rgba(100, 247, 232, 0.25);
+  text-shadow: 0 0 12px rgba(99, 230, 168, 0.28);
 }
 
 .lives {
@@ -148,7 +149,7 @@ h1 span,
   height: 7px;
   border-radius: 3px;
   background: var(--pink);
-  box-shadow: 0 0 10px rgba(255, 79, 154, 0.8);
+  box-shadow: 0 0 10px rgba(255, 67, 93, 0.82);
   transform: skewX(-18deg);
   transition: opacity 180ms ease, transform 180ms ease;
 }
@@ -162,13 +163,13 @@ h1 span,
 .game-frame {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(119, 132, 190, 0.34);
+  border: 1px solid rgba(137, 190, 159, 0.34);
   border-radius: 0 0 14px 14px;
-  background: #090b1c;
+  background: #061611;
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.46),
-    0 0 50px rgba(83, 48, 168, 0.12),
-    inset 0 0 35px rgba(26, 21, 65, 0.6);
+    0 0 50px rgba(185, 29, 48, 0.12),
+    inset 0 0 35px rgba(9, 57, 37, 0.55);
 }
 
 #game-canvas {
@@ -190,7 +191,7 @@ h1 span,
   display: grid;
   place-items: center;
   padding: 20px;
-  background: radial-gradient(circle, rgba(12, 13, 36, 0.66), rgba(5, 6, 20, 0.84));
+  background: radial-gradient(circle, rgba(9, 39, 29, 0.66), rgba(3, 12, 9, 0.86));
   backdrop-filter: blur(2px);
 }
 
@@ -201,11 +202,11 @@ h1 span,
 .overlay-card {
   width: min(500px, 94%);
   padding: clamp(24px, 4vw, 42px);
-  border: 1px solid rgba(137, 116, 255, 0.42);
+  border: 1px solid rgba(245, 196, 81, 0.42);
   border-radius: 10px;
-  background: linear-gradient(145deg, rgba(18, 19, 51, 0.94), rgba(8, 10, 30, 0.94));
+  background: linear-gradient(145deg, rgba(10, 48, 34, 0.95), rgba(5, 20, 15, 0.96));
   text-align: center;
-  box-shadow: 0 0 50px rgba(118, 79, 255, 0.2), inset 0 0 35px rgba(84, 247, 229, 0.035);
+  box-shadow: 0 0 50px rgba(210, 38, 57, 0.18), inset 0 0 35px rgba(245, 196, 81, 0.05);
   animation: card-in 360ms ease-out both;
 }
 

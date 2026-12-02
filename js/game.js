@@ -2,7 +2,7 @@
 
 (() => {
   const WORLD = { width: 960, height: 540, wall: 18, ceiling: 38 };
-  const COLORS = ["#ff4f9a", "#ff8254", "#ffd45c", "#62e9ff", "#9d6cff"];
+  const COLORS = ["#e8344e", "#14945f", "#f4c84d", "#e8344e", "#14945f"];
   const canvas = document.getElementById("game-canvas");
   const ctx = canvas.getContext("2d");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -390,15 +390,15 @@
     elements.overlay.hidden = game.state === "playing" || game.state === "ready";
 
     if (game.state === "idle") {
-      setOverlay("INSERT IMAGINATION", "READY<br><span>PLAYER ONE?</span>", "Clear the neon grid. Keep the signal alive.", "START GAME", "PRESS <kbd>SPACE</kbd> TO START");
+      setOverlay("INSERT HOLIDAY SPIRIT", "READY<br><span>ELF ONE?</span>", "Unwrap every brick before Christmas morning.", "START GAME", "PRESS <kbd>SPACE</kbd> TO START");
     } else if (game.state === "paused") {
-      setOverlay("TRANSMISSION SUSPENDED", "GAME<br><span>PAUSED</span>", "The grid is frozen. Your run is safe.", "RESUME", "PRESS <kbd>SPACE</kbd> OR <kbd>P</kbd>");
+      setOverlay("COCOA BREAK", "GAME<br><span>PAUSED</span>", "The snow is frozen. Your holiday run is safe.", "RESUME", "PRESS <kbd>SPACE</kbd> OR <kbd>P</kbd>");
     } else if (game.state === "level-clear") {
-      setOverlay(`LEVEL ${String(game.level).padStart(2, "0")} COMPLETE`, "GRID<br><span>CLEARED</span>", "The next wave is faster and your paddle gets smaller.", "NEXT LEVEL", "PRESS <kbd>SPACE</kbd> TO CONTINUE");
+      setOverlay(`WORKSHOP ${String(game.level).padStart(2, "0")} COMPLETE`, "GIFTS<br><span>UNWRAPPED</span>", "The next delivery is faster and your candy cane gets smaller.", "NEXT WORKSHOP", "PRESS <kbd>SPACE</kbd> TO CONTINUE");
     } else if (game.state === "won") {
-      setOverlay("ALL WAVES DESTROYED", "YOU<br><span>WIN!</span>", `Final score: ${game.score.toLocaleString()}. The neon grid is yours.`, "PLAY AGAIN", "PRESS <kbd>SPACE</kbd> TO RESTART");
+      setOverlay("CHRISTMAS SAVED", "MERRY<br><span>VICTORY!</span>", `Final score: ${game.score.toLocaleString()}. Every present is ready for delivery.`, "PLAY AGAIN", "PRESS <kbd>SPACE</kbd> TO RESTART");
     } else if (game.state === "game-over") {
-      setOverlay("SIGNAL LOST", "GAME<br><span>OVER</span>", `Final score: ${game.score.toLocaleString()}. The grid is ready for another run.`, "TRY AGAIN", "PRESS <kbd>SPACE</kbd> TO RESTART");
+      setOverlay("SLEIGH GROUNDED", "GAME<br><span>OVER</span>", `Final score: ${game.score.toLocaleString()}. The workshop is ready for another run.`, "TRY AGAIN", "PRESS <kbd>SPACE</kbd> TO RESTART");
     }
   }
 
@@ -428,7 +428,7 @@
     popups.length = 0;
     game.begin();
     syncUi(true);
-    announce("NEW GAME");
+    announce("NEW DELIVERY");
     canvas.focus({ preventScroll: true });
   }
 
@@ -507,17 +507,17 @@
   }
 
   function drawBackground(time) {
-    ctx.fillStyle = "#080a1b";
+    ctx.fillStyle = "#061611";
     ctx.fillRect(0, 0, WORLD.width, WORLD.height);
 
     const glow = ctx.createRadialGradient(480, 210, 10, 480, 210, 600);
-    glow.addColorStop(0, "rgba(59, 38, 132, 0.24)");
-    glow.addColorStop(1, "rgba(8, 10, 27, 0)");
+    glow.addColorStop(0, "rgba(18, 104, 67, 0.22)");
+    glow.addColorStop(1, "rgba(6, 22, 17, 0)");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, WORLD.width, WORLD.height);
 
     ctx.lineWidth = 0.6;
-    ctx.strokeStyle = "rgba(113, 127, 180, 0.08)";
+    ctx.strokeStyle = "rgba(154, 207, 178, 0.07)";
     for (let x = WORLD.wall; x <= WORLD.width - WORLD.wall; x += 40) {
       ctx.beginPath();
       ctx.moveTo(x, WORLD.ceiling);
@@ -531,15 +531,19 @@
       ctx.stroke();
     }
 
-    for (let index = 0; index < 48; index += 1) {
-      const x = (index * 197 + 31) % 920 + 20;
-      const y = (index * 137 + 17) % 470 + 42;
-      const alpha = 0.08 + (Math.sin(time * 0.0007 + index) + 1) * 0.05;
-      ctx.fillStyle = `rgba(186, 202, 255, ${alpha})`;
-      ctx.fillRect(x, y, 1.3, 1.3);
+    for (let index = 0; index < 70; index += 1) {
+      const speed = 0.018 + (index % 5) * 0.004;
+      const x = (index * 173 + time * speed) % 980 - 10;
+      const y = (index * 97 + time * (speed * 0.7)) % 540;
+      const size = 1.2 + (index % 4) * 0.65;
+      const sway = Math.sin(time * 0.001 + index) * 7;
+      ctx.fillStyle = `rgba(242, 255, 249, ${0.22 + (index % 3) * 0.12})`;
+      ctx.beginPath();
+      ctx.arc(x + sway, y, size, 0, Math.PI * 2);
+      ctx.fill();
     }
 
-    ctx.strokeStyle = "rgba(130, 140, 192, 0.32)";
+    ctx.strokeStyle = "rgba(150, 207, 177, 0.3)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(WORLD.wall, WORLD.height);
@@ -547,6 +551,27 @@
     ctx.lineTo(WORLD.width - WORLD.wall, WORLD.ceiling);
     ctx.lineTo(WORLD.width - WORLD.wall, WORLD.height);
     ctx.stroke();
+
+    ctx.strokeStyle = "rgba(37, 112, 71, 0.9)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(28, 54);
+    ctx.quadraticCurveTo(240, 78, 470, 54);
+    ctx.quadraticCurveTo(710, 78, 932, 54);
+    ctx.stroke();
+    const lightColors = ["#ff435d", "#f5c451", "#63e6a8"];
+    for (let index = 0; index < 15; index += 1) {
+      const x = 45 + index * 62;
+      const y = 57 + Math.sin(index * 0.8) * 9;
+      const color = lightColors[index % lightColors.length];
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
   }
 
   function drawBricks() {
@@ -567,40 +592,66 @@
       ctx.fill();
       ctx.fillStyle = "rgba(255,255,255,0.5)";
       ctx.fillRect(brick.x + 7, brick.y + 3, brick.width - 14, 1);
+      ctx.fillStyle = brick.row === 2 ? "#e8344e" : "#f4c84d";
+      ctx.fillRect(brick.x + brick.width / 2 - 2, brick.y, 4, brick.height);
+      ctx.fillRect(brick.x, brick.y + brick.height / 2 - 1.5, brick.width, 3);
+      ctx.beginPath();
+      ctx.arc(brick.x + brick.width / 2 - 5, brick.y + 3, 5, 0, Math.PI * 2);
+      ctx.arc(brick.x + brick.width / 2 + 5, brick.y + 3, 5, 0, Math.PI * 2);
+      ctx.fill();
     }
   }
 
   function drawPaddleAndBall() {
     const paddle = game.paddle;
-    ctx.shadowColor = "#54f7e5";
+    ctx.shadowColor = "#f4f7ef";
     ctx.shadowBlur = 18 + paddleFlash * 18;
-    ctx.fillStyle = "#54f7e5";
+    ctx.fillStyle = "#f4f7ef";
     roundedRect(paddle.x - paddle.width / 2, paddle.y, paddle.width, paddle.height, 6);
     ctx.fill();
+    ctx.save();
+    roundedRect(paddle.x - paddle.width / 2, paddle.y, paddle.width, paddle.height, 6);
+    ctx.clip();
+    ctx.fillStyle = "#e8344e";
+    for (let x = paddle.x - paddle.width / 2 - 14; x < paddle.x + paddle.width / 2 + 14; x += 24) {
+      ctx.beginPath();
+      ctx.moveTo(x, paddle.y + paddle.height);
+      ctx.lineTo(x + 10, paddle.y + paddle.height);
+      ctx.lineTo(x + 22, paddle.y);
+      ctx.lineTo(x + 12, paddle.y);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
     ctx.shadowBlur = 0;
-    ctx.fillStyle = "#eaffff";
+    ctx.fillStyle = "rgba(255,255,255,0.75)";
     roundedRect(paddle.x - paddle.width / 2 + 11, paddle.y + 2, paddle.width - 22, 3, 2);
     ctx.fill();
 
     for (let index = 0; index < trails.length; index += 1) {
       const trail = trails[index];
-      ctx.fillStyle = `rgba(84,247,229,${index / trails.length * 0.2})`;
+      ctx.fillStyle = `rgba(232,52,78,${index / trails.length * 0.16})`;
       ctx.beginPath();
       ctx.arc(trail.x, trail.y, game.ball.radius * index / trails.length, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    ctx.shadowColor = "#a9fff5";
+    ctx.shadowColor = "#ffffff";
     ctx.shadowBlur = 20;
     ctx.fillStyle = "#f4fffe";
     ctx.beginPath();
     ctx.arc(game.ball.x, game.ball.y, game.ball.radius, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = "rgba(148, 172, 163, 0.5)";
+    ctx.beginPath();
+    ctx.arc(game.ball.x - 2.5, game.ball.y - 2, 1.2, 0, Math.PI * 2);
+    ctx.arc(game.ball.x + 2.8, game.ball.y + 1.5, 0.9, 0, Math.PI * 2);
+    ctx.fill();
     ctx.shadowBlur = 0;
 
     if (game.state === "ready") {
       ctx.setLineDash([4, 8]);
-      ctx.strokeStyle = "rgba(84,247,229,0.32)";
+      ctx.strokeStyle = "rgba(245,196,81,0.38)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(game.ball.x, game.ball.y - 18);
