@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070818">
+  <meta name="description" content="Neon Breakout - a polished retro arcade game built with HTML5 Canvas.">
+  <title>Neon Breakout</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="arcade-shell">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">ARCADE SYSTEM // 1984</p>
+        <h1>NEON <span>BREAKOUT</span></h1>
+      </div>
+      <div class="system-status" aria-label="System ready">
+        <span class="status-light"></span>
+        SYSTEM READY
+      </div>
+    </header>
+
+    <section class="scoreboard" aria-label="Game statistics">
+      <div class="stat">
+        <span class="stat-label">SCORE</span>
+        <strong id="score">000000</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">HIGH SCORE</span>
+        <strong id="high-score">000000</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">LEVEL</span>
+        <strong id="level">01</strong>
+      </div>
+      <div class="stat lives-stat">
+        <span class="stat-label">LIVES</span>
+        <span id="lives" class="lives" aria-label="3 lives remaining"></span>
+      </div>
+    </section>
+
+    <section class="game-frame">
+      <canvas id="game-canvas" width="960" height="540" tabindex="0" aria-label="Neon Breakout game. Use left and right arrow keys or the mouse to move the paddle. Press Space to start.">
+        Your browser does not support HTML5 Canvas.
+      </canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <p id="overlay-kicker" class="overlay-kicker">INSERT IMAGINATION</p>
+          <h2 id="overlay-title">READY<br><span>PLAYER ONE?</span></h2>
+          <p id="overlay-copy">Clear the neon grid. Keep the signal alive.</p>
+          <button id="primary-button" class="primary-button" type="button">START GAME <span aria-hidden="true">▶</span></button>
+          <p id="overlay-hint" class="overlay-hint">PRESS <kbd>SPACE</kbd> TO START</p>
+        </div>
+      </div>
+
+      <div id="announcement" class="announcement" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="controls">
+      <div class="control-guide">
+        <span><kbd>←</kbd><kbd>→</kbd> MOVE</span>
+        <span><kbd>SPACE</kbd> LAUNCH</span>
+        <span><kbd>P</kbd> PAUSE</span>
+        <span><kbd>R</kbd> RESTART</span>
+      </div>
+      <div class="actions">
+        <button id="pause-button" class="icon-button" type="button" aria-label="Pause game" disabled>
+          <span aria-hidden="true">Ⅱ</span><span id="pause-label">PAUSE</span>
+        </button>
+        <button id="restart-button" class="icon-button" type="button" aria-label="Restart game">
+          <span aria-hidden="true">↻</span><span>RESTART</span>
+        </button>
+        <button id="sound-button" class="icon-button" type="button" aria-label="Enable sound" aria-pressed="false">
+          <span aria-hidden="true">♪</span><span>SOUND</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
